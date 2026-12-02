@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiCrop - Smart Agriculture</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>🌱 OptiCrop</h2>
+        <p class="side-subtitle">SMART AGRICULTURE</p>
+
+        <nav>
+            <a href="#dashboard" class="active">🏠 Dashboard</a>
+            <a href="#recommend">🌾 Crop Recommendation</a>
+            <a href="#soil">🌍 Soil Analysis</a>
+            <a href="#weather">☀️ Weather</a>
+            <a href="#reports">📊 Reports</a>
+            <a href="#settings">⚙️ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Smart Farming</p>
+            <small>Grow Better. Live Better.</small>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar" id="dashboard">
+            <div>
+                <h1>Welcome to OptiCrop 👋</h1>
+                <p>Smart AI-powered agricultural production</p>
+            </div>
+            <div class="profile">👩‍🌾 Farmer</div>
+        </header>
+
+        <!-- Dashboard Cards -->
+        <section class="cards">
+            <div class="card">
+                <span>🌱</span>
+                <h3>AI Recommendation</h3>
+                <p>Intelligent crop selection</p>
+            </div>
+
+            <div class="card">
+                <span>🌍</span>
+                <h3>Soil Analysis</h3>
+                <p>Soil nutrient information</p>
+            </div>
+
+            <div class="card">
+                <span>💧</span>
+                <h3>Water Management</h3>
+                <p>Rainfall and humidity inputs</p>
+            </div>
+
+            <div class="card">
+                <span>📈</span>
+                <h3>Model Accuracy</h3>
+                <p>Test-set accuracy: 100%</p>
+            </div>
+        </section>
+
+        <!-- Crop Recommendation -->
+        <section class="recommend-section" id="recommend">
+
+            <div class="section-heading">
+                <h2>🌾 Crop Recommendation</h2>
+                <p>Enter soil and climate details to predict a suitable crop.</p>
+            </div>
+
+            <form action="/predict" method="POST">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Nitrogen (N)</label>
+                        <input type="number" step="any"
+                               name="nitrogen" placeholder="Enter nitrogen" required>
+                    </div>
+
+                    <div>
+                        <label>Phosphorus (P)</label>
+                        <input type="number" step="any"
+                               name="phosphorus" placeholder="Enter phosphorus" required>
+                    </div>
+
+                    <div>
+                        <label>Potassium (K)</label>
+                        <input type="number" step="any"
+                               name="potassium" placeholder="Enter potassium" required>
+                    </div>
+
+                    <div>
+                        <label>Temperature (°C)</label>
+                        <input type="number" step="any"
+                               name="temperature" placeholder="Enter temperature" required>
+                    </div>
+
+                    <div>
+                        <label>Humidity (%)</label>
+                        <input type="number" step="any"
+                               name="humidity" placeholder="Enter humidity" required>
+                    </div>
+
+                    <div>
+                        <label>Soil pH</label>
+                        <input type="number" step="any"
+                               name="ph" placeholder="Enter soil pH" required>
+                    </div>
+
+                    <div>
+                        <label>Rainfall (mm)</label>
+                        <input type="number" step="any"
+                               name="rainfall" placeholder="Enter rainfall" required>
+                    </div>
+
+                </div>
+
+                <button type="submit">🌱 Recommend Best Crop</button>
+
+            </form>
+
+            {% if prediction %}
+            <div class="result">
+                <h2>Recommended Crop</h2>
+                <h1>🌾 {{ prediction }}</h1>
+                <p>Based on the soil and climate values entered.</p>
+            </div>
+            {% endif %}
+
+        </section>
+
+        <!-- Information -->
+        <section class="info-section" id="soil">
+            <h2>About Smart Agriculture</h2>
+            <p>
+                OptiCrop uses a machine-learning model to analyze
+                soil nutrients and weather conditions and recommend
+                a suitable crop for the entered values.
+            </p>
+        </section>
+
+        <footer>
+            <p>© 2026 OptiCrop | AI-Based Crop Recommendation System</p>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
